@@ -357,17 +357,17 @@ def contact():
     try:
         mail.send(outgoing_message)
 
+        # לא מדפיסים פרטים אישיים (שם, טלפון, מייל, שם קובץ) ללוגים -
+        # רק את סוג הפנייה והאם צורף קובץ
         print(
             "Email sent successfully:",
-            name,
-            phone,
-            email,
-            topic,
-            cv_filename
+            "job application" if is_job_application else "contact message",
+            "| CV attached:", bool(cv_filename)
         )
 
     except Exception as error:
-        print("Error sending email:", error)
+        # רק סוג השגיאה: הודעות שגיאה של SMTP יכולות לכלול כתובות מייל
+        print("Error sending email:", type(error).__name__)
 
         if is_job_application:
             flash(
