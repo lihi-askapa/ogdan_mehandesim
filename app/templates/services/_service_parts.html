@@ -1,0 +1,37 @@
+{# Shared building blocks for the service gallery pages #}
+
+{% macro service_highlights(items) %}
+<section class="pb-4">
+  <div class="container">
+    <ul class="service-highlights">
+      {% for icon, title, text in items %}
+      <li>
+        <i class="fa {{ icon }}" aria-hidden="true"></i>
+        <h2>{{ title }}</h2>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro gallery_heading(text="גלריית פרויקטים") %}
+<h2 class="section-title text-center mb-4 gallery-heading">{{ text }}</h2>
+{% endmacro %}
+
+{% macro service_cta(question) %}
+<section class="pb-5">
+  <div class="container">
+    <div class="service-cta">
+      <p class="cta-title">{{ question }}</p>
+      <p>
+        <a href="tel:0549451327">054-9451327</a> |
+        <a href="tel:0775316939">077-5316939</a> |
+        <a href="mailto:avi.askapa1@gmail.com">avi.askapa1@gmail.com</a>
+      </p>
+      <p><a class="cta-btn" href="{{ url_for('home') }}#contact">השאירו פרטים ונחזור אליכם</a></p>
+    </div>
+  </div>
+</section>
+{% endmacro %}

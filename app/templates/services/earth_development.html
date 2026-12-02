@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "services/_service_parts.html" import service_highlights, gallery_heading, service_cta %}
 
 {% block title %}עבודות עפר וכבישים – אוגדן מהנדסים{% endblock %}
 
@@ -14,6 +15,7 @@
     rel="stylesheet"
     href="{{ url_for('static', filename='services_style/accessibility.css') }}"
   >
+  <link rel="stylesheet" href="{{ url_for('static', filename='services_style/service_page.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -32,8 +34,16 @@
   </div>
 </section>
 
+{{ service_highlights([
+  ("fa-truck", "עבודות עפר", "פיקוח על עבודות עפר והכשרת השטח."),
+  ("fa-road", "הכנת מבנה כביש", "פיקוח על הכנת שכבות מבנה הכביש."),
+  ("fa-car", "סלילה וריבוד", "פיקוח על עבודות סלילה וריבוד כבישים."),
+  ("fa-map", "עירוני ובין־עירוני", "ליווי פרויקטי כבישים עירוניים ובין־עירוניים."),
+]) }}
+
 <section class="gallery-section pb-5">
   <div class="container">
+    {{ gallery_heading() }}
     <div class="gallery-grid">
 
       <!-- תמונה 1 -->
@@ -399,6 +409,8 @@
     </div>
   </div>
 </section>
+
+{{ service_cta("מעוניינים בפיקוח על עבודות עפר וכבישים?") }}
 
 {% endblock %}
 

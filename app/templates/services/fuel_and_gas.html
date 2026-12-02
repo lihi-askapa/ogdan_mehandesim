@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "services/_service_parts.html" import service_highlights, gallery_heading, service_cta %}
 
 {% block title %}ניהול ופיקוח על תשתיות גז ודלק – אוגדן מהנדסים{% endblock %}
 
@@ -14,6 +15,7 @@
     rel="stylesheet"
     href="{{ url_for('static', filename='services_style/accessibility.css') }}"
   >
+  <link rel="stylesheet" href="{{ url_for('static', filename='services_style/service_page.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -32,8 +34,16 @@
   </div>
 </section>
 
+{{ service_highlights([
+  ("fa-clipboard", "ניהול ופיקוח", "ניהול ופיקוח על פרויקטי תשתיות גז ודלק."),
+  ("fa-plus-circle", "הקמת קווים חדשים", "ליווי ופיקוח על הקמת קווי גז ודלק חדשים."),
+  ("fa-cogs", "אחזקת קווים", "ניהול ופיקוח על אחזקת קווי דלק וגז קיימים."),
+  ("fa-shield", "בטיחות ואיכות", "פיקוח על עמידה בדרישות הבטיחות ובקרת איכות."),
+]) }}
+
 <section class="gallery-section pb-5">
   <div class="container">
+    {{ gallery_heading() }}
     <div class="gallery-grid">
 
       <!-- תמונה 1 -->
@@ -99,6 +109,8 @@
     </div>
   </div>
 </section>
+
+{{ service_cta("מעוניינים בניהול ופיקוח על תשתיות גז ודלק?") }}
 
 {% endblock %}
 

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "services/_service_parts.html" import service_highlights, gallery_heading, service_cta %}
 
 {% block title %}נגישות – אוגדן מהנדסים{% endblock %}
 
@@ -14,6 +15,7 @@
     rel="stylesheet"
     href="{{ url_for('static', filename='services_style/accessibility.css') }}"
   >
+  <link rel="stylesheet" href="{{ url_for('static', filename='services_style/service_page.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -33,8 +35,16 @@
   </div>
 </section>
 
+{{ service_highlights([
+  ("fa-check-square-o", "אישורי נגישות לעסקים", "מתן אישורי נגישות לעסקים ולמבני ציבור בהתאם לדרישות החוק."),
+  ("fa-search", "סקרי נגישות", "סקרי נגישות לבניינים קיימים וחדשים ולמוסדות ציבור."),
+  ("fa-wheelchair", "תכנון פתרונות נגישות", "תכנון פתרונות נגישות לבתי ספר, גנים, פארקים ומבנים."),
+  ("fa-university", "ליווי רשויות ועסקים", "ליווי בקבלת אישורים ותמיכה ברשויות מקומיות ובעסקים."),
+]) }}
+
 <section class="gallery-section pb-5">
   <div class="container">
+    {{ gallery_heading() }}
     <div class="gallery-grid">
 
       <a
@@ -320,6 +330,8 @@
     </div>
   </div>
 </section>
+
+{{ service_cta("מעוניינים בייעוץ נגישות או באישור נגישות לעסק?") }}
 
 {% endblock %}
 

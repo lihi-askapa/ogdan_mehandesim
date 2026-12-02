@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "services/_service_parts.html" import service_highlights, gallery_heading, service_cta %}
 
 {% block title %}ניהול ופיקוח תשתיות ביוב מים וניקוז במקורות, תאגידי מים וברשויות מקומיות – אוגדן מהנדסים{% endblock %}
 
@@ -10,6 +11,7 @@
 <link
     rel="stylesheet"
     href="{{ url_for('static', filename='services_style/accessibility.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='services_style/service_page.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -36,8 +38,16 @@
     </div>
 </section>
 
+{{ service_highlights([
+  ("fa-sitemap", "ניהול תכנון", "ניהול תכנון פרויקטים של תשתיות מים, ביוב וניקוז."),
+  ("fa-eye", "ניהול ופיקוח", "ניהול ופיקוח עבור מקורות, תאגידי מים ורשויות מקומיות."),
+  ("fa-check-circle", "בקרת איכות", "בקרת איכות והבטחת איכות לאורך הביצוע."),
+  ("fa-file-text", "היתרים, אישורים וייעוץ", "ליווי בהשגת היתרים ואישורים וייעוץ הנדסי."),
+]) }}
+
 <section class="gallery-section pb-5">
 <div class="container">
+    {{ gallery_heading() }}
 
 <div class="gallery-grid">
 
@@ -63,6 +73,8 @@
 
 </div>
 </section>
+
+{{ service_cta("מעוניינים בליווי פרויקט תשתיות מים, ביוב או ניקוז?") }}
 
 {% endblock %}
 
