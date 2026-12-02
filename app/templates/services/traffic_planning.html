@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "services/_service_parts.html" import service_highlights, gallery_heading, service_cta %}
+
+{% block title %}ייעוץ ותכנון תנועה – אוגדן מהנדסים{% endblock %}
+
+{% block extra_head %}
+  <!-- Lightbox CSS -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"
+  >
+
+  <!-- CSS של הגלריה -->
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='services_style/accessibility.css') }}"
+  >
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='services_style/service_page.css') }}"
+  >
+{% endblock %}
+
+{% block content %}
+
+<section class="gallery-hero py-5">
+  <div class="container text-center">
+    <h1 class="section-title mb-3">ייעוץ ותכנון תנועה</h1>
+
+    <p class="section-subtitle mb-2">
+      חניונים – תחבורה – תנועה
+    </p>
+
+    <p class="section-subtitle small text-muted mb-0">
+      אוגדן מהנדסים מעניקה שירותי ייעוץ ותכנון תנועה לרשויות מקומיות, גופים ציבוריים,
+      יזמים ולקוחות פרטיים, משלב התכנון ועד קבלת האישורים.
+    </p>
+  </div>
+</section>
+
+{{ service_highlights([
+  ("fa-car", "תכנון חניונים", "תכנון חניונים עיליים ותת־קרקעיים, הסדרי כניסה ויציאה ותקני חניה."),
+  ("fa-exclamation-triangle", "הסדרי תנועה זמניים", "תכניות הסדרי תנועה זמניים לעבודות באתרי בנייה ותשתיות, כולל שילוט ובטיחות."),
+  ("fa-graduation-cap", "מוסדות ציבור וחינוך", "תכניות תנועה למוסדות ציבור, גני ילדים ובתי ספר: הורדה ואיסוף, מעברי חציה ובטיחות."),
+  ("fa-road", "ייעוץ תנועה ותחבורה", "ליווי פרויקטים בהיבטי תנועה ותחבורה וליווי מול הרשויות עד לקבלת האישורים."),
+]) }}
+
+{% if traffic_images %}
+<section class="gallery-section pb-5">
+  <div class="container">
+    {{ gallery_heading("דוגמאות לתכניות") }}
+    <div class="gallery-grid">
+      {% for img in traffic_images %}
+      <a
+        href="{{ url_for('static', filename='img/traffic_planning/' ~ img.file) }}"
+        data-lightbox="traffic-planning-gallery"
+        data-title="{{ img.title }}"
+        class="gallery-item"
+      >
+        <img
+          src="{{ url_for('static', filename='img/traffic_planning/' ~ img.file) }}"
+          class="gallery-img"
+          alt="{{ img.title }}"
+          loading="lazy"
+        >
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{{ service_cta("מעוניינים בייעוץ או בתכנון תנועה לפרויקט שלכם?") }}
+
+{% endblock %}
+
+{% block extra_scripts %}
+  <!-- Lightbox JS -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof lightbox !== "undefined") {
+        lightbox.option({
+          resizeDuration: 250,
+          fadeDuration: 250,
+          imageFadeDuration: 250,
+          wrapAround: true,
+          disableScrolling: true,
+          fitImagesInViewport: true,
+          alwaysShowNavOnTouchDevices: true,
+          albumLabel: "תמונה %1 מתוך %2"
+        });
+      }
+    });
+  </script>
+{% endblock %}

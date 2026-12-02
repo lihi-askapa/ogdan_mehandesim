@@ -196,6 +196,24 @@ def supervision_management():
     return render_template("services/supervision_management.html")
 
 
+TRAFFIC_IMAGE_TITLES = {
+    "traffic1.jpg": "תכנית תנועה וחניה למוסדות חינוך",
+    "traffic2.jpg": "הסדרי תנועה זמניים לזמן ביצוע – בית ספר לחינוך מיוחד",
+    "traffic3.jpg": "תכנית תנועה וחניה ורמפת ירידה לחניון",
+    "traffic4.jpg": "הסדרי תנועה זמניים לזמן ביצוע – אתר בנייה",
+}
+
+
+@app.route("/services/traffic_planning.html")
+def traffic_planning():
+    images = [
+        {"file": name, "title": title}
+        for name, title in TRAFFIC_IMAGE_TITLES.items()
+        if os.path.exists(os.path.join(app.static_folder, "img", "traffic_planning", name))
+    ]
+    return render_template("services/traffic_planning.html", traffic_images=images)
+
+
 @app.route("/services/urban_development.html")
 def urban_development():
     return render_template("services/urban_development.html")
