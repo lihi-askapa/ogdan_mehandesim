@@ -6,7 +6,7 @@ A production website for **Ogdan Mehandesim**, an Israeli engineering firm offer
 
 ## What it does
 
-- **Service pages** for each line of business (earth development, urban development, water corporations, supervision and management, accessibility, gardening, fuel and gas), all rendered from shared Jinja templates.
+- **Service pages** for each line of business (earth development, urban development, water corporations, supervision and management, accessibility, gardening, fuel and gas, traffic consulting and planning), all rendered from shared Jinja templates.
 - **Contact and careers form:** visitors send a message and can attach a CV. The server emails it to the company through **Flask-Mail** (SMTP over TLS).
 - **Accessibility statement page** for the site's accessibility compliance.
 
